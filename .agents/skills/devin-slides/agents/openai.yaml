@@ -1,0 +1,4 @@
+interface:
+  display_name: "Devin Slides"
+  short_description: "Arma y revisa charlas para Devin Slides con la línea gráfica de Devin"
+  default_prompt: "Usá $devin-slides para armar las slides de mi charla con el kit de Devin, respetando títulos, tiempos y guía móvil."

@@ -1,0 +1,309 @@
+/* Event opening deck. Prefix: ev- */
+
+/* 01 · Welcome: the Devin symbol made of hexbots */
+.slide-canvas.ev-welcome {
+  justify-content: center;
+}
+.ev-chips {
+  display: flex;
+  gap: 0.8cqw;
+}
+.ev-welcome .dv-display {
+  max-width: 52cqw;
+  font-size: 6.4cqw;
+}
+.ev-welcome .dv-lead {
+  max-width: 46cqw;
+}
+
+/* 02 · What Devin is */
+.ev-devin .dv-heading {
+  max-width: 70cqw;
+}
+
+/* 03 · Agenda: the five talks, each with its speaker's bot */
+.ev-agenda-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, auto);
+  grid-auto-flow: column;
+  gap: 1cqw 1.4cqw;
+  margin-top: 4cqw !important;
+  padding: 0;
+  list-style: none;
+}
+.ev-agenda-list li {
+  --row: var(--slide-blue);
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.4cqw 5cqw minmax(0, 1fr);
+  align-items: center;
+  gap: 1.2cqw;
+  padding: 1cqw 1.4cqw;
+  overflow: hidden;
+  border: 0.08cqw solid var(--slide-border);
+  border-radius: 1cqw;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--row) 14%, transparent), transparent 55%),
+    var(--slide-elevated);
+  box-shadow: 0 1.2cqw 2.6cqw -2cqw rgb(0 0 0 / 0.3);
+}
+.ev-agenda-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0.35cqw;
+  background: var(--row);
+}
+.ev-agenda-number {
+  color: var(--slide-muted);
+  font-family: var(--slide-mono);
+  font-size: 1.05cqw;
+  font-weight: 600;
+}
+.ev-agenda-bot {
+  display: block;
+  width: 5cqw;
+  filter: drop-shadow(0 0.5cqw 0.7cqw rgb(0 0 0 / 0.25));
+}
+.ev-agenda-list div {
+  display: grid;
+  gap: 0.3cqw;
+  min-width: 0;
+}
+.ev-agenda-list strong {
+  font-size: 1.6cqw;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.ev-agenda-list div span {
+  overflow: hidden;
+  color: var(--slide-muted);
+  font-family: var(--slide-mono);
+  font-size: 0.95cqw;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ev-agenda-after {
+  --row: #225ce1 !important;
+  border-style: dashed !important;
+}
+
+/* 04 · Join from your phone */
+.slide-canvas.ev-join {
+  flex-direction: row;
+  align-items: stretch;
+  gap: 5cqw;
+}
+.ev-join-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.ev-join .dv-heading {
+  font-size: 3.9cqw;
+}
+.ev-join .dv-steps {
+  gap: 1.2cqw;
+}
+.ev-join .dv-steps li {
+  grid-template-columns: 2.6cqw 1fr;
+  column-gap: 1cqw;
+  row-gap: 0.3cqw;
+  padding-top: 1cqw;
+  border-top-width: 0.16cqw;
+}
+.ev-join .dv-step-number {
+  grid-row: span 2;
+  padding-top: 0.35cqw;
+}
+.ev-join .dv-steps h3 {
+  font-size: 1.7cqw;
+}
+.ev-join .dv-steps p {
+  font-size: 1.15cqw;
+}
+.ev-phone {
+  position: relative;
+  flex: none;
+  align-self: center;
+  display: grid;
+  gap: 0.9cqw;
+  width: 21cqw;
+  padding: 1.4cqw 1.4cqw 1.6cqw;
+  border: 0.5cqw solid var(--slide-fg);
+  border-radius: 2.6cqw;
+  background: var(--slide-elevated);
+  box-shadow: 0 2.6cqw 5.4cqw -2.4cqw rgb(0 0 0 / 0.45);
+}
+.ev-phone-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ev-phone-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5cqw;
+  font-size: 0.95cqw;
+  font-weight: 600;
+}
+.ev-phone-brand svg {
+  width: 1cqw;
+  height: auto;
+}
+.ev-phone-bar .dv-chip {
+  padding: 0.2cqw 0.6cqw;
+  font-size: 0.75cqw;
+}
+.ev-phone-who {
+  display: flex;
+  align-items: center;
+  gap: 0.7cqw;
+  padding-bottom: 0.9cqw;
+  border-bottom: 0.08cqw solid var(--slide-border);
+  font-size: 1cqw;
+  font-weight: 600;
+}
+.ev-phone-who .dv-devinbot {
+  width: 2.6cqw;
+}
+.ev-phone-who span {
+  display: grid;
+}
+.ev-phone-who small {
+  color: var(--slide-muted);
+  font-family: var(--slide-mono);
+  font-size: 0.7cqw;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+.ev-phone-kicker {
+  color: var(--slide-muted);
+  font-family: var(--slide-mono);
+  font-size: 0.75cqw;
+  text-transform: uppercase;
+}
+.ev-phone-title {
+  font-size: 1.45cqw;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+.ev-phone-intro {
+  color: var(--slide-muted);
+  font-size: 0.95cqw;
+  line-height: 1.45;
+}
+.ev-phone-poll {
+  display: grid;
+  gap: 0.6cqw;
+  padding: 1cqw;
+  border: 0.08cqw solid var(--slide-border);
+  border-radius: 1cqw;
+}
+.ev-phone-poll p {
+  font-size: 1cqw;
+  font-weight: 600;
+}
+.ev-phone-poll .dv-bars li {
+  height: 2.1cqw;
+  font-size: 0.85cqw;
+}
+.ev-phone-note {
+  position: absolute;
+  left: -0.5cqw;
+  top: 1.8cqw;
+  translate: -100% 0;
+  padding: 0.3cqw 0.7cqw;
+  border-radius: 0.4cqw;
+  background: var(--slide-fg);
+  color: var(--slide-bg);
+  font-family: var(--slide-mono);
+  font-size: 0.8cqw;
+}
+.ev-toast {
+  position: absolute !important;
+  right: 3.4cqw;
+  bottom: 9cqw;
+  z-index: 4 !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7cqw;
+  padding: 0.8cqw 1.2cqw;
+  border-radius: 0.9cqw;
+  background: #191919;
+  color: #ffffff;
+  font-size: 1cqw;
+  font-weight: 600;
+  box-shadow: 0 1.4cqw 3cqw -1cqw rgb(0 0 0 / 0.5);
+}
+
+/* 05 · Speak next time */
+.slide-canvas.ev-speak {
+  flex-direction: row;
+  align-items: center;
+  gap: 4cqw;
+}
+.ev-speak-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.ev-speak .dv-heading {
+  font-size: 3.9cqw;
+}
+.ev-speak .dv-lead {
+  margin-bottom: 2cqw !important;
+  font-size: 1.5cqw;
+}
+.ev-speak-side {
+  position: relative;
+  display: grid;
+  gap: 1.2cqw;
+  flex: none;
+  width: 42cqw;
+}
+.ev-speak-side .dv-terminal {
+  position: relative;
+  z-index: 2;
+}
+.ev-speak-bot {
+  position: absolute !important;
+  top: -6.2cqw;
+  right: 2cqw;
+  z-index: 1;
+}
+
+/* 06 · After the talks */
+.slide-canvas.ev-after {
+  justify-content: center;
+}
+.ev-hashtag {
+  margin-top: 1.4cqw !important;
+  font-size: 7.4cqw;
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.06em;
+}
+.ev-after .dv-lead {
+  max-width: 44cqw;
+}
+.ev-after-place {
+  display: flex;
+  align-items: center;
+  gap: 0.8cqw;
+  margin-top: 2.2cqw !important;
+  color: var(--slide-muted);
+  font-family: var(--slide-mono);
+  font-size: 1.05cqw;
+}
+.ev-after-place svg {
+  width: 1.4cqw;
+  height: auto;
+}

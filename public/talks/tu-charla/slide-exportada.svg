@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Ejemplo de slide exportada como imagen</title>
+  <rect width="1600" height="900" fill="#141414"/>
+  <g fill="none" stroke="#2b2b2b" stroke-width="2">
+    <path d="M1240 120l78 45v90l-78 45-78-45v-90z"/>
+    <path d="M1396 120l78 45v90l-78 45-78-45v-90z"/>
+    <path d="M1318 255l78 45v90l-78 45-78-45v-90z"/>
+    <path d="M1474 255l78 45v90l-78 45-78-45v-90z"/>
+    <path d="M1240 390l78 45v90l-78 45-78-45v-90z"/>
+  </g>
+  <path d="M1396 390l78 45v90l-78 45-78-45v-90z" fill="#317cff"/>
+  <text x="120" y="190" fill="#8f8f8f" font-family="ui-monospace, Menlo, monospace" font-size="28" letter-spacing="1">SLIDE EXPORTADA COMO IMAGEN</text>
+  <text x="120" y="330" fill="#f2f2f2" font-family="Inter, Helvetica, Arial, sans-serif" font-size="96" font-weight="600" letter-spacing="-4">Esta slide es</text>
+  <text x="120" y="440" fill="#f2f2f2" font-family="Inter, Helvetica, Arial, sans-serif" font-size="96" font-weight="600" letter-spacing="-4">una imagen.</text>
+  <text x="120" y="560" fill="#8f8f8f" font-family="Inter, Helvetica, Arial, sans-serif" font-size="34">Ponela en public/talks/&lt;tu-charla&gt;/ y listala con imageSlides().</text>
+  <text x="120" y="610" fill="#8f8f8f" font-family="Inter, Helvetica, Arial, sans-serif" font-size="34">La guía del teléfono y las encuestas siguen funcionando.</text>
+  <rect x="120" y="720" width="470" height="64" rx="10" fill="#1f1f1f" stroke="#2b2b2b" stroke-width="2"/>
+  <text x="148" y="762" fill="#49b0ff" font-family="ui-monospace, Menlo, monospace" font-size="26">imageSlides("tu-charla", […])</text>
+</svg>

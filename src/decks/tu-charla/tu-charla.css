@@ -1,0 +1,172 @@
+/* Example talk «Subí tu charla». Prefix: tc- */
+
+/* 02 · Pull request: timeline plus the CI checks */
+.tc-pr .dv-timeline {
+  margin-bottom: 0 !important;
+}
+.tc-pr-ci {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 2cqw;
+  margin-top: 3cqw;
+  padding-top: 1.6cqw;
+  border-top: 0.08cqw solid var(--slide-border);
+}
+.tc-pr-ci-label {
+  color: var(--slide-muted);
+  font-family: var(--slide-mono);
+  font-size: 0.95cqw;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.tc-pr-checks {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* 03 · Pedíselo a Devin: text left, session right */
+.slide-canvas.tc-devin {
+  flex-direction: row;
+  align-items: center;
+  gap: 4cqw;
+}
+.tc-devin-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.tc-devin .dv-heading {
+  font-size: 3.9cqw;
+}
+.tc-devin .dv-lead {
+  font-size: 1.5cqw;
+}
+.tc-devin-chips {
+  display: flex;
+  gap: 0.7cqw;
+  margin-top: 2.2cqw;
+}
+.tc-devin-session {
+  position: relative;
+  flex: none;
+  width: 45cqw;
+}
+.tc-devin-session .dv-terminal {
+  position: relative;
+  z-index: 2;
+}
+.tc-devin-bot {
+  position: absolute !important;
+  top: -6.4cqw;
+  right: 2.4cqw;
+  z-index: 1;
+}
+
+/* 05 · Dos lecturas: screen → phone */
+.tc-lecturas-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5cqw 22cqw;
+  align-items: center;
+  margin-top: auto;
+}
+.tc-label {
+  color: var(--slide-blue);
+  font-family: var(--slide-mono);
+  font-size: 0.9cqw;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.tc-screen {
+  position: relative;
+  overflow: visible !important;
+}
+.tc-screen .dv-window-body {
+  display: grid;
+  align-content: center;
+  gap: 1.4cqw;
+  min-height: 21cqw;
+  padding: 2.4cqw 2.6cqw;
+  background: var(--slide-elevated);
+}
+.tc-screen-big {
+  max-width: 30cqw;
+  font-size: 3.3cqw;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+.tc-screen-bot {
+  position: absolute !important;
+  right: 2cqw;
+  bottom: -3cqw;
+}
+.tc-link {
+  height: 0.18cqw;
+  margin: 0 0.6cqw;
+  background: repeating-linear-gradient(90deg, var(--slide-blue) 0 0.7cqw, transparent 0.7cqw 1.3cqw);
+  animation: dv-flow 0.9s linear infinite;
+  animation-play-state: var(--dv-play, paused);
+}
+.tc-phone {
+  display: grid;
+  gap: 1cqw;
+  padding: 1.3cqw 1.3cqw 1.5cqw;
+  border: 0.45cqw solid var(--slide-fg);
+  border-radius: 2.4cqw;
+  background: var(--slide-elevated);
+  box-shadow: 0 2.4cqw 5cqw -2.4cqw rgb(0 0 0 / 0.4);
+}
+.tc-phone-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.95cqw;
+  font-weight: 600;
+}
+.tc-phone-bar > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5cqw;
+}
+.tc-phone-bar svg {
+  width: 1cqw;
+  height: auto;
+}
+.tc-phone-bar .dv-chip {
+  padding: 0.2cqw 0.6cqw;
+  font-size: 0.75cqw;
+}
+.tc-phone-guide {
+  display: grid;
+  gap: 0.45cqw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--slide-soft-fg);
+  font-size: 0.95cqw;
+}
+.tc-phone-guide li {
+  padding: 0.45cqw 0.7cqw;
+  border-left: 0.25cqw solid var(--accent);
+  border-radius: 0.3cqw;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.tc-phone-guide code {
+  color: var(--slide-fg);
+  font-weight: 600;
+}
+.tc-phone-poll {
+  display: grid;
+  gap: 0.6cqw;
+  padding-top: 0.9cqw;
+  border-top: 0.08cqw solid var(--slide-border);
+}
+.tc-phone-poll p {
+  font-size: 1cqw;
+  font-weight: 600;
+}
+.tc-phone-poll .dv-bars li {
+  height: 2.2cqw;
+  font-size: 0.9cqw;
+}

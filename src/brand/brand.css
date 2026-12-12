@@ -1,0 +1,21 @@
+.dv-logo {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+.dv-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.dv-logo-paper {
+  display: none !important;
+}
+[data-slide-theme="dark"] .dv-logo-ink,
+.dv-on-dark .dv-logo-ink {
+  display: none !important;
+}
+[data-slide-theme="dark"] .dv-logo-paper,
+.dv-on-dark .dv-logo-paper {
+  display: block !important;
+}

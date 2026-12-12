@@ -1,0 +1,125 @@
+/*
+ * Devin slide tokens, taken from devin.ai. Light is the default (near-white
+ * canvas, ink type, blue accent); dark mirrors the site's dark theme. Slides
+ * only use these tokens, so the presenter's theme toggle works on every deck.
+ * Devin only: ink, paper and the accents devin.ai itself uses (its blue, the
+ * cyan, green, coral and lavender of its agent characters, its orange, and
+ * its green → orange → purple gradient). No colors from other brands.
+ * Fill tokens (--slide-green…) color shapes; *-text tokens are readable on
+ * the canvas.
+ */
+.slide-stage,
+.projection-surface {
+  --slide-sans: "Geist Variable", "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --slide-serif: "Source Serif 4 Variable", "Source Serif Pro", Georgia, serif;
+  --slide-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --slide-bg: #f4f3ef;
+  --slide-fg: #141414;
+  --slide-muted: #6f6f69;
+  --slide-soft-fg: #3a3a36;
+  --slide-surface: #ecebe6;
+  --slide-surface-strong: #e3e2dc;
+  --slide-elevated: #ffffff;
+  --slide-border: #e0dfd9;
+  --slide-border-strong: #cbcac3;
+  --slide-arrow: #8f8f8f;
+  --slide-blue: #317cff;
+  --slide-mist: #d6e4ff;
+  --slide-sky: #5dcfee;
+  --slide-green: #10b552;
+  --slide-coral: #ff5833;
+  --slide-lavender: #a59dff;
+  --slide-orange: #f58e3a;
+  --slide-sky-text: #1a8db0;
+  --slide-green-text: #00a558;
+  --slide-coral-text: #e8461f;
+  --slide-lavender-text: #7a5fd6;
+  --slide-orange-text: #d06a12;
+  --slide-gradient: linear-gradient(90deg, #00a558, #f58e3a 50%, #956cde);
+  --slide-gradient-blue: linear-gradient(90deg, #317cff, #7a5fd6 55%, #1a8db0);
+  --slide-glow-a: rgb(49 124 255 / 0.16);
+  --slide-glow-b: rgb(165 157 255 / 0.18);
+  --slide-glow-c: rgb(93 207 238 / 0.16);
+  --slide-glow-d: rgb(255 88 51 / 0.1);
+  --slide-dot: rgb(25 25 25 / 0.09);
+  background: var(--slide-bg);
+  color: var(--slide-fg);
+}
+
+[data-slide-theme="dark"] {
+  --slide-bg: #0e0e0f;
+  --slide-fg: #f5f5f2;
+  --slide-muted: #8a8a84;
+  --slide-soft-fg: #d2d2cd;
+  --slide-surface: #17171a;
+  --slide-surface-strong: #202024;
+  --slide-elevated: #19191c;
+  --slide-border: #2a2a2e;
+  --slide-border-strong: #3a3a3f;
+  --slide-arrow: #7a7a7a;
+  --slide-blue: #49b0ff;
+  --slide-mist: #1d2b44;
+  --slide-sky-text: #5dcfee;
+  --slide-green-text: #00ec7e;
+  --slide-coral-text: #ff8266;
+  --slide-lavender-text: #a59dff;
+  --slide-orange-text: #f5a35a;
+  --slide-gradient: linear-gradient(90deg, #00ec7e, #f58e3a 50%, #a59dff);
+  --slide-gradient-blue: linear-gradient(90deg, #49b0ff, #a59dff 55%, #5dcfee);
+  --slide-glow-a: rgb(49 124 255 / 0.22);
+  --slide-glow-b: rgb(165 157 255 / 0.14);
+  --slide-glow-c: rgb(93 207 238 / 0.1);
+  --slide-glow-d: rgb(255 88 51 / 0.08);
+  --slide-dot: rgb(255 255 255 / 0.075);
+}
+
+/* Ambient motion runs only on the live stage, when the presenter allows it. */
+.slide-stage {
+  --dv-play: paused;
+}
+.slide-stage[data-motion-state="running"] {
+  --dv-play: running;
+}
+
+.slide-canvas {
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  padding: 5.2cqw 6cqw 4.6cqw;
+  background: var(--slide-bg);
+  color: var(--slide-fg);
+  font-family: var(--slide-sans);
+  font-feature-settings: "cv11", "ss01";
+  font-synthesis: none;
+  text-align: left;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+.slide-canvas *,
+.slide-canvas *::before,
+.slide-canvas *::after {
+  box-sizing: border-box;
+}
+/* Zero-specificity reset: any slide or kit class wins over it. */
+:where(.slide-canvas) :where(h1, h2, h3, h4, p, ol, ul, figure) {
+  margin: 0;
+  font-weight: inherit;
+}
+.slide-canvas svg {
+  display: block;
+}
+.slide-canvas code {
+  font-family: var(--slide-mono);
+  font-size: 0.92em;
+}
+
+.slide-muted { color: var(--slide-muted); }
+.slide-blue { color: var(--slide-blue); }

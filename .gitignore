@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env*
+!.env.example
+.vercel/
+.agents/skills/*
+!.agents/skills/devin-slides/
+.claude/skills/*
+!.claude/skills/devin-slides
+skills-lock.json
+convex/_generated/ai/ai-files.state.json
+.DS_Store
+*.log
+artifacts/
+.vercel
