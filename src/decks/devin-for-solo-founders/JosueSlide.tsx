@@ -16,7 +16,7 @@ const TOTAL = slides.length;
 const SYMBOL = '<svg viewBox="0 0 71 80"><use href="#dsym" width="71" height="80"/></svg>';
 
 /** The original deck keeps its otters, bots and symbols in one hidden <svg>; slides <use> them. */
-function ensureDefs() {
+export function ensureDefs() {
   if (typeof document === "undefined" || document.getElementById("jl-defs")) return;
   const holder = document.createElement("div");
   holder.id = "jl-defs";

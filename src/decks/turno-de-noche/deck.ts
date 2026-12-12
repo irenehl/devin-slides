@@ -1,5 +1,6 @@
-import { speakers } from "../../brand/speakers";
-import { defineTalk } from "../kit/talk";
+import { speakers, speakerColor } from "../../brand/speakers";
+import { holdingCoverSlide } from "../kit/talk";
+import type { Deck, SlideDefinition } from "../types";
 import {
   ApuestaSlide,
   Caso1Slide,
@@ -8,34 +9,60 @@ import {
   Caso4Slide,
   Caso5Slide,
   Caso6Slide,
+  CierreSlide,
   CortoSlide,
+  DanielaSlide,
   DelegadoSlide,
   DormiaSlide,
   EmpresaSlide,
   EvaluacionSlide,
-  IdeasSlide,
+  PortadaSlide,
   RecetaSlide,
   ResultadoSlide,
   SorpresaSlide,
   TodoSlide,
   TrucosSlide,
-  TurnoCoverSlide,
 } from "./Slides";
 
 const notes = (timing: string, script: string) => ({ timing, script });
 
-/** «Contraté 4 Bots para el turno de noche. Despedí a 3.», de Daniela Huezo. */
-export const turnoDeNocheDeck = defineTalk({
+const speaker = speakers.daniela;
+
+/**
+ * «Contraté 4 Bots para el turno de noche. Despedí a 3.», de Daniela Huezo:
+ * sus 20 slides, textos y notas, sobre la línea de «Devin for Solo Founders».
+ * Antes va la portada de espera compartida (00).
+ */
+export const turnoDeNocheDeck: Deck = {
   slug: "turno-de-noche",
   title: "Contraté 4 Bots para el turno de noche. Despedí a 3.",
   description:
     "Un experimento con Devin Bots: cuatro formas de pedirle el mismo trabajo a un Bot, 30 clientes de prueba y un solo ganador. La diferencia fue el pedido.",
-  topic: "Devin Bots",
-  speaker: speakers.daniela,
+  category: "Devin Bots",
   duration: "12 min",
-  about: "Co-founder de Ai Labs.",
-  coverComponent: TurnoCoverSlide,
-  outline: [
+  accent: speakerColor(speaker),
+  speaker,
+  firstSlideNumber: 0,
+  slides: [
+    holdingCoverSlide,
+    {
+      slug: "portada",
+      title: "Contraté 4 Bots para el turno de noche. Despedí a 3.",
+      kicker: "Portada · 0:30",
+      component: PortadaSlide,
+      guide: {
+        intro: "Un experimento con Devin Bots: cuatro Bots atendieron a los clientes de una empresa durante la noche. A la mañana siguiente, tres fueron despedidos.",
+      },
+      speakerNotes: notes("0:30", "Anoche contraté a 4 Bots de Devin para que atendieran a los clientes de una empresa mientras yo dormía. A cada uno le di el trabajo de una forma distinta. A la mañana siguiente, tuve que despedir a 3. Hoy les cuento por qué. (Avanzá y presentate.)"),
+    },
+    {
+      slug: "daniela-huezo",
+      title: "Daniela Huezo",
+      kicker: "Quién soy · 0:20",
+      component: DanielaSlide,
+      guide: { intro: "Daniela Huezo es co-founder de Ai Labs y Product Engineer." },
+      speakerNotes: notes("0:20", "Soy Daniela Huezo, co-founder de Ai Labs y Product Engineer. (Una frase sobre por qué te interesa delegarle trabajo a la IA, y avanzá.)"),
+    },
     {
       slug: "la-empresa",
       title: "La empresa: Señal Feliz",
@@ -210,12 +237,12 @@ export const turnoDeNocheDeck = defineTalk({
       speakerNotes: notes("0:50", "La lección. La diferencia fue el pedido. No le di una tarea, le di un trabajo. Y la receta tiene 4 partes: un objetivo, la información, reglas y una revisión cada mañana. Dejá que le tomen foto."),
     },
     {
-      slug: "saber-a-donde-ir",
+      slug: "preguntas",
       title: "En la era de los Bots, las ideas sobran.",
       kicker: "Cierre · 0:40",
-      component: IdeasSlide,
+      component: CierreSlide,
       guide: { intro: "En la era de los Bots, las ideas sobran. Lo que vale es saber a dónde ir." },
       speakerNotes: notes("0:40", "Cierre, despacio y con pausas: Hoy cualquiera puede tirarle ideas a una IA. Y la IA las va a construir todas… como el que pide todo. Pero el que ganó no tenía más ideas. Tenía una meta clara. (Pausa.) En la era de los Bots, las ideas sobran. (Pausa.) Lo que vale es saber a dónde ir. Gracias. Después abrí preguntas."),
     },
   ],
-});
+};
