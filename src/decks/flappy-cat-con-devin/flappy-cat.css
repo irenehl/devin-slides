@@ -169,3 +169,57 @@
   color: var(--slide-muted);
   font-size: 1.15cqw;
 }
+
+/* Cierre: repo URL + TestFlight sobre el closing del kit */
+.fc-cierre .fc-repo-url {
+  margin-top: 0.4cqw;
+  margin-bottom: 0.6cqw;
+  font-size: 2cqw;
+  color: var(--slide-blue);
+}
+
+.fc-cierre .dv-lead {
+  max-width: 52cqw;
+}
+
+.fc-trabajando .dv-heading {
+  font-size: 3.4cqw;
+}
+
+.fc-trabajando .dv-lead {
+  margin-bottom: 0;
+}
+
+.fc-trabajando .fc-stats {
+  margin-top: 1.2cqw;
+  margin-bottom: 0;
+}
+
+.fc-trabajando .fc-stat {
+  padding: 1cqw 1.2cqw;
+}
+
+.fc-trabajando .fc-stat strong {
+  font-size: 2cqw;
+}
+
+.fc-trabajando .fc-grid-2 {
+  margin-top: 1cqw;
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
+}
+
+.fc-trabajando .fc-shot-frame {
+  margin-top: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.fc-trabajando .fc-shot {
+  height: 100%;
+  max-height: 28cqw;
+  object-fit: cover;
+  object-position: top center;
+}
