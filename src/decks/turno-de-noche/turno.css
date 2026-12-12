@@ -1,0 +1,427 @@
+/* «El turno de noche» (Daniela Huezo). Prefix: tn- */
+
+/* 01 · Cover: the four contestants, three asleep */
+.tn-cover .dv-display {
+  max-width: 50cqw;
+  font-size: 5.2cqw;
+}
+.tn-cover-line {
+  position: absolute !important;
+  right: 6cqw;
+  top: 14cqw;
+  z-index: 1 !important;
+  display: flex;
+  align-items: flex-end;
+  gap: 2.2cqw;
+}
+
+/* 03 · Señal Feliz */
+.slide-canvas.tn-empresa {
+  flex-direction: row;
+  align-items: center;
+  gap: 5cqw;
+}
+.tn-empresa-text {
+  flex: 1;
+  min-width: 0;
+}
+.tn-problem {
+  max-width: 40cqw;
+  margin-top: 3cqw !important;
+  padding: 1.6cqw 1.8cqw;
+  border-left: 0.35cqw solid var(--slide-coral);
+  border-radius: 0 0.8cqw 0.8cqw 0;
+  background: var(--slide-elevated);
+  font-size: 1.75cqw;
+  line-height: 1.4;
+}
+.tn-inbox {
+  flex: none;
+  width: 36cqw;
+}
+.tn-inbox .dv-window-body {
+  display: grid;
+  gap: 1.1cqw;
+  padding: 1.8cqw;
+}
+.tn-inbox-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.4cqw 1cqw;
+  align-items: center;
+}
+.tn-inbox-time {
+  grid-row: span 2;
+  align-self: start;
+  padding-top: 0.6cqw;
+  color: var(--slide-muted);
+  font-family: var(--slide-mono);
+  font-size: 0.95cqw;
+}
+.tn-inbox-bubble {
+  justify-self: start;
+  padding: 0.8cqw 1.2cqw;
+  border-radius: 1.2cqw 1.2cqw 1.2cqw 0.3cqw;
+  background: var(--slide-surface);
+  font-size: 1.35cqw;
+}
+.tn-inbox-status {
+  color: var(--slide-coral-text);
+  font-family: var(--slide-mono);
+  font-size: 0.85cqw;
+}
+
+/* 04–07 · Contestants */
+.tn-contestant-name {
+  max-width: 60cqw;
+  font-size: 7cqw;
+}
+.tn-contestant .dv-lead,
+.tn-delegado .dv-lead {
+  max-width: 56cqw;
+}
+.tn-prompt {
+  width: 62cqw;
+  margin-top: 3.4cqw;
+}
+.tn-prompt .dv-terminal-line {
+  font-size: 1.32cqw;
+  line-height: 1.5;
+}
+.tn-delegado .dv-cards {
+  margin-top: auto;
+}
+.tn-delegado .dv-card h3 {
+  font-size: 1.5cqw;
+  line-height: 1.3;
+}
+.tn-delegado .dv-card-tag {
+  color: var(--talk);
+}
+
+/* 08 · The bet */
+.tn-lineup {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2cqw;
+  margin-top: auto !important;
+  margin-bottom: 1cqw !important;
+  padding: 0;
+  list-style: none;
+}
+.tn-lineup li {
+  display: grid;
+  justify-items: center;
+  gap: 1.4cqw;
+  text-align: center;
+}
+.tn-lineup strong {
+  font-size: 1.9cqw;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+/* 09 · Scoring */
+.tn-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2cqw;
+  margin-top: auto !important;
+  padding: 0;
+  list-style: none;
+}
+.tn-stats li {
+  display: grid;
+  gap: 0.5cqw;
+  padding-top: 1.6cqw;
+  border-top: 0.08cqw solid var(--slide-border-strong);
+}
+.tn-stat-value {
+  font-size: 9cqw;
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+}
+.tn-stats strong {
+  font-size: 1.9cqw;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.tn-stats li > span:last-child {
+  color: var(--slide-muted);
+  font-family: var(--slide-mono);
+  font-size: 1.1cqw;
+}
+
+/* 10 · First surprise */
+.tn-split {
+  display: grid;
+  gap: 3cqw;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+.tn-split-row {
+  display: grid;
+  grid-template-columns: 26cqw 1fr;
+  align-items: center;
+  gap: 3cqw;
+}
+.tn-split-bots {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 1cqw;
+}
+.tn-split-row p {
+  font-size: 3.2cqw;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+/* 11–16 · Cases */
+.tn-message {
+  display: grid;
+  gap: 0.5cqw;
+  max-width: 74cqw;
+  margin-top: 1.4cqw !important;
+}
+.tn-message-from {
+  color: var(--slide-muted);
+  font-family: var(--slide-mono);
+  font-size: 0.95cqw;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.tn-message p {
+  justify-self: start;
+  padding: 1.2cqw 1.8cqw;
+  border-radius: 1.6cqw 1.6cqw 1.6cqw 0.4cqw;
+  background: var(--slide-elevated);
+  border: 0.08cqw solid var(--slide-border);
+  font-size: 2.4cqw;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+.tn-correct {
+  margin-top: 1.2cqw !important;
+  color: var(--slide-muted);
+  font-size: 1.35cqw;
+}
+.tn-correct strong {
+  color: var(--slide-green-text);
+  font-weight: 600;
+}
+.tn-verdicts {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: 1.2cqw;
+  margin-top: auto !important;
+  padding: 0;
+  list-style: none;
+}
+.tn-verdict {
+  --mark: var(--slide-muted);
+  display: grid;
+  align-content: start;
+  gap: 0.7cqw;
+  padding: 1.2cqw 1.3cqw;
+  border: 0.08cqw solid var(--slide-border);
+  border-top: 0.3cqw solid var(--mark);
+  border-radius: 0.9cqw;
+  background: var(--slide-elevated);
+}
+.tn-verdict--ok { --mark: var(--slide-green); }
+.tn-verdict--bad { --mark: var(--slide-coral); }
+.tn-verdict--half { --mark: var(--slide-orange); }
+.tn-verdict-head {
+  display: flex;
+  align-items: center;
+  gap: 0.8cqw;
+}
+.tn-verdict-bots {
+  display: flex;
+  flex: none;
+}
+.tn-verdict-bots .dv-devinbot {
+  width: 3cqw;
+}
+.tn-verdict-bots .dv-devinbot + .dv-devinbot {
+  margin-left: -0.6cqw;
+}
+.tn-verdict-head strong {
+  flex: 1;
+  font-size: 1.35cqw;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.tn-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.3cqw;
+  height: 2.3cqw;
+  border-radius: 50%;
+  background: var(--mark);
+  color: #ffffff;
+  font-size: 1.3cqw;
+  font-weight: 700;
+}
+.tn-verdict q {
+  color: var(--slide-soft-fg);
+  font-family: var(--slide-serif);
+  font-size: 1.3cqw;
+  font-style: italic;
+  line-height: 1.35;
+}
+.tn-verdict p {
+  color: var(--slide-muted);
+  font-size: 1.15cqw;
+  line-height: 1.4;
+}
+.tn-four-checks {
+  color: var(--slide-green-text);
+  font-size: 2cqw;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+}
+.tn-footnote {
+  margin-top: 1.4cqw !important;
+  font-size: 1.7cqw;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.tn-report {
+  display: grid;
+  gap: 0.35cqw;
+  padding: 0.9cqw 1cqw;
+  border-radius: 0.6cqw;
+  background: var(--slide-surface);
+  font-size: 1.15cqw;
+}
+.tn-report b {
+  font-weight: 700;
+}
+.tn-report-app {
+  color: var(--slide-muted);
+  font-family: var(--slide-mono);
+  font-size: 0.85cqw;
+}
+.tn-report small {
+  color: var(--slide-muted);
+  font-size: 0.85cqw;
+}
+
+/* 17 · While I slept */
+.slide-canvas.tn-dormia {
+  flex-direction: row;
+  align-items: center;
+  gap: 5cqw;
+}
+.tn-dormia-text {
+  flex: 1;
+  min-width: 0;
+}
+.tn-dormia-bot {
+  margin-top: 3cqw;
+}
+.tn-dormia-checks {
+  flex: none;
+  width: 44cqw;
+}
+
+/* 18 · Final score */
+.tn-scores {
+  display: grid;
+  gap: 1.2cqw;
+  margin-top: auto !important;
+  padding: 0;
+  list-style: none;
+}
+.tn-scores li {
+  display: grid;
+  grid-template-columns: 4cqw 18cqw 1fr 8cqw 8cqw;
+  align-items: center;
+  gap: 1.4cqw;
+}
+.tn-score-bot {
+  width: 4cqw;
+}
+.tn-scores strong {
+  font-size: 1.7cqw;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.tn-score-track {
+  height: 1.6cqw;
+  overflow: hidden;
+  border-radius: 1cqw;
+  background: var(--slide-surface-strong);
+}
+.tn-score-fill {
+  display: block;
+  width: var(--score);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--bar);
+}
+.active-stage .tn-score-fill {
+  animation: tn-fill 1.1s var(--dv-ease, ease) both;
+  animation-delay: var(--fill-delay, 0ms);
+}
+@keyframes tn-fill {
+  from { width: 0; }
+}
+.tn-score-value {
+  font-size: 2.4cqw;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  text-align: right;
+}
+.tn-score-value small {
+  color: var(--slide-muted);
+  font-size: 0.5em;
+}
+.tn-fired {
+  justify-self: start;
+  padding: 0.25cqw 0.8cqw;
+  border-radius: 1cqw;
+  background: color-mix(in srgb, var(--slide-coral) 14%, transparent);
+  color: var(--slide-coral-text);
+  font-family: var(--slide-mono);
+  font-size: 0.9cqw;
+}
+.tn-score--fired strong,
+.tn-score--fired .tn-score-value {
+  color: var(--slide-muted);
+}
+
+/* 19 · Recipe */
+.tn-receta-title {
+  max-width: 80cqw;
+  font-size: 6cqw;
+}
+.tn-receta .dv-steps {
+  margin-top: auto;
+}
+
+/* 20 · Closing line */
+.slide-canvas.tn-ideas {
+  justify-content: center;
+}
+.tn-ideas-line {
+  font-size: 6.4cqw;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+.tn-ideas-key {
+  margin-top: 2cqw !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tn-score-fill {
+    animation: none !important;
+  }
+}
