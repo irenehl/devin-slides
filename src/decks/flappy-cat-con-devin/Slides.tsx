@@ -1,26 +1,70 @@
+import type { CSSProperties } from "react";
 import { speakers } from "../../brand/speakers";
 import { DevinBot } from "../../brand/DevinBot";
 import { EVENT } from "../../brand/event";
-import { Accent, Bot, Cards, Chip, d, Eyebrow, SlideFrame, Window } from "../kit/layouts";
+import { Accent, Bot, Cards, Chip, d, Eyebrow, SlideFrame } from "../kit/layouts";
 import "./flappy-cat.css";
 
 const ASSETS = "/talks/flappy-cat-con-devin";
 
 export function LaIdeaSlide() {
   return (
-    <SlideFrame>
-      <Eyebrow n="01">La idea · 1:30</Eyebrow>
+    <SlideFrame className="fc-tight">
+      <Eyebrow n="01">La idea · 0:45</Eyebrow>
       <h2 className="dv-heading">
-        Un juego nativo de iPhone, siguiendo el tutorial de <Accent>iOS de Devin.</Accent>
+        Un Flappy Cat nativo, con el tutorial de <Accent>iOS de Devin.</Accent>
       </h2>
-      <p className="dv-lead">
-        Quería ver si Devin armaba un Flappy Cat completo en Swift, lo corría en el Simulador y lo dejaba en GitHub. Devin corre en una VM macOS que ya trae Xcode y el Simulador.
-      </p>
+      <p className="dv-lead">SwiftUI + SpriteKit en una VM macOS con Xcode y el Simulador ya listos.</p>
       <Cards
         items={[
-          { title: "Flappy Cat", body: "Un Flappy Bird con un gato kawaii, dibujado en código.", color: "orange", bot: "gear" },
-          { title: "SwiftUI + SpriteKit", body: "Shell nativo y el juego en SpriteView, sin dependencias.", color: "blue", bot: "blossom" },
-          { title: "Entrega cerrada", body: "Simulador, capturas y un repo con README.", color: "green", bot: "cross" },
+          { title: "Flappy Cat", body: "Gato kawaii, arte en código.", color: "orange", bot: "gear" },
+          { title: "SwiftUI + SpriteKit", body: "Sin deps de terceros.", color: "blue", bot: "blossom" },
+          { title: "Entrega", body: "Simulador, capturas, repo.", color: "green", bot: "cross" },
+        ]}
+      />
+    </SlideFrame>
+  );
+}
+
+type Callout = { n: number; label: string; style: CSSProperties };
+
+function AnnotatedSession({
+  src,
+  alt,
+  callouts,
+}: {
+  src: string;
+  alt: string;
+  callouts: Callout[];
+}) {
+  return (
+    <div className="fc-hero-shot dv-in-zoom" style={d(2)}>
+      <img src={src} alt={alt} />
+      {callouts.map((c) => (
+        <div key={c.n} className={`fc-callout fc-callout--${c.n} dv-in-pop`} style={{ ...d(2 + c.n), ...c.style }}>
+          <span className="fc-callout-n">{c.n}</span>
+          <span className="fc-callout-label">{c.label}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function AsiArrancaSlide() {
+  return (
+    <SlideFrame className="fc-tight">
+      <Eyebrow n="02">Así arranca · 1:15</Eyebrow>
+      <h2 className="dv-heading">
+        macOS + el <Accent>prompt.</Accent>
+      </h2>
+      <p className="dv-lead">Devin ya está chequeando Xcode y el Simulador.</p>
+      <AnnotatedSession
+        src={`${ASSETS}/01-session-prompt.png`}
+        alt="Sesión Devin: prompt pegado y chequeo de Xcode e iOS Simulator."
+        callouts={[
+          { n: 1, label: "Chat con Devin", style: {} },
+          { n: 2, label: "Sesión macOS", style: {} },
+          { n: 3, label: "Simulador y computadora", style: {} },
         ]}
       />
     </SlideFrame>
@@ -29,76 +73,116 @@ export function LaIdeaSlide() {
 
 export function ElPromptSlide() {
   return (
-    <SlideFrame className="fc-split">
-      <div className="fc-split-text">
-        <Eyebrow n="02">El prompt · 2:00</Eyebrow>
-        <h2 className="dv-heading">
-          Un pedido concreto: stack, reglas y <Accent>entregables.</Accent>
-        </h2>
-        <p className="dv-lead">No fue «haceme un jueguito». Fue un brief con restricciones y cómo demostrar que funciona.</p>
-        <div className="fc-meta dv-in" style={d(3)}>
-          <Chip tone="soft" color="blue">
-            stack concreto
-          </Chip>
-          <Chip tone="soft" color="orange">
-            reglas del juego
-          </Chip>
-          <Chip tone="soft" color="green">
-            cómo se prueba y entrega
-          </Chip>
-        </div>
+    <SlideFrame className="fc-tight">
+      <Eyebrow n="03">El prompt · 1:15</Eyebrow>
+      <h2 className="dv-heading">
+        Stack, reglas y <Accent>cómo se prueba.</Accent>
+      </h2>
+      <div className="fc-meta dv-in" style={d(2)}>
+        <Chip tone="soft" color="blue">
+          stack concreto
+        </Chip>
+        <Chip tone="soft" color="orange">
+          reglas del juego
+        </Chip>
+        <Chip tone="soft" color="green">
+          cómo se prueba y entrega
+        </Chip>
       </div>
-      <pre className="fc-prompt dv-in" style={d(2)}>
-        {`Build "Flappy Cat": native iOS game in Swift.
+      <div className="fc-prompt-row">
+        <pre className="fc-prompt dv-in" style={d(3)}>
+          {`Build "Flappy Cat": native iOS game in Swift.
 • SwiftUI shell + SpriteKit via SpriteView
 • No third-party deps; all art drawn in code
-• Tap to jump, scrolling obstacles, score +
-  best score in UserDefaults, game over + replay
-• Difficulty ramp, kawaii look, haptics, muteable sound
-• Run in iOS Simulator (xcodebuild), take screenshots
-  (xcrun simctl), push a new GitHub repo + README`}
-      </pre>
+• Tap to jump, obstacles, score + best
+• Difficulty ramp, kawaii, haptics, mute
+• xcodebuild + simctl screenshots + GitHub`}
+        </pre>
+        <div className="fc-shot-frame dv-in-zoom" style={d(4)}>
+          <img
+            className="fc-shot"
+            src={`${ASSETS}/01-session-prompt.png`}
+            alt="El prompt pegado en el chat de Devin, sesión macOS."
+            style={{ height: "100%", maxHeight: "34cqw", objectFit: "cover", objectPosition: "left top" }}
+          />
+        </div>
+      </div>
     </SlideFrame>
   );
 }
 
 export function TrabajandoSlide() {
   return (
-    <SlideFrame className="fc-trabajando">
-      <Eyebrow n="03">Devin trabajando · 2:30</Eyebrow>
+    <SlideFrame className="fc-tight">
+      <Eyebrow n="04">Devin trabajando · 1:45</Eyebrow>
       <h2 className="dv-heading">
-        Edita, compila, captura… <Accent>~9m25s.</Accent>
+        Del entorno al juego en <Accent>~9m25s.</Accent>
       </h2>
-      <p className="dv-lead">Chequea Xcode, prende el Simulador, arma el juego y deja evidencia: tool calls + start screen.</p>
-      <div className="fc-stats">
-        <div className="fc-stat dv-in" style={d(2)}>
+      <div className="fc-stats-mini dv-in" style={d(2)}>
+        <div className="fc-stat-pill">
           <strong>~9m25s</strong>
-          <span>hasta el juego corriendo</span>
+          <span>sesión</span>
         </div>
-        <div className="fc-stat dv-in" style={d(3)}>
+        <div className="fc-stat-pill">
           <strong>+1822</strong>
-          <span>líneas en el diff</span>
+          <span>líneas</span>
         </div>
-        <div className="fc-stat dv-in" style={d(4)}>
+        <div className="fc-stat-pill">
           <strong>0 deps</strong>
           <span>terceros</span>
         </div>
       </div>
-      <div className="fc-grid-2">
-        <Window title="iOS Simulator · Flappy Cat" className="fc-shot-frame dv-in-zoom" style={d(3)}>
-          <img
-            className="fc-shot"
-            src={`${ASSETS}/03-game-running.png`}
-            alt="Flappy Cat en el Simulador: pantalla de inicio con el gato naranja y Tap to play."
-          />
-        </Window>
-        <Window title="tool calls · start screen" className="fc-shot-frame dv-in-zoom" style={d(4)}>
-          <img
-            className="fc-shot"
-            src={`${ASSETS}/04-tool-calls.png`}
-            alt="Devin edita ContentView.swift, corre xcodebuild y toma capturas con simctl junto a la pantalla de inicio."
-          />
-        </Window>
+      <div className="fc-seq">
+        <figure className="dv-in-zoom" style={d(3)}>
+          <img src={`${ASSETS}/02-simulator-boot.png`} alt="Devin verifica el entorno y enciende el iOS Simulator." />
+          <figcaption>01 · Entorno + Simulador</figcaption>
+        </figure>
+        <figure className="dv-in-zoom" style={d(4)}>
+          <img src={`${ASSETS}/04-tool-calls.png`} alt="Tool calls: ContentView, xcodebuild, simctl." />
+          <figcaption>02 · Tool calls</figcaption>
+        </figure>
+        <figure className="dv-in-zoom" style={d(5)}>
+          <img src={`${ASSETS}/03-game-running.png`} alt="Flappy Cat corriendo: Tap to play." />
+          <figcaption>03 · Juego corriendo</figcaption>
+        </figure>
+      </div>
+    </SlideFrame>
+  );
+}
+
+export function ElJuegoSlide() {
+  return (
+    <SlideFrame className="fc-tight">
+      <Eyebrow n="05">El juego · 1:00</Eyebrow>
+      <h2 className="dv-heading">
+        Entre postes… y <Accent>Game Over.</Accent>
+      </h2>
+      <div className="fc-dual">
+        <figure className="dv-in-zoom" style={d(2)}>
+          <img src={`${ASSETS}/frame-midflight.png`} alt="Gato en pleno vuelo entre scratching posts; tests 6 passed." />
+          <figcaption>Mid-flight · score en vivo</figcaption>
+        </figure>
+        <figure className="dv-in-zoom" style={d(3)}>
+          <img src={`${ASSETS}/frame-game-over.png`} alt="Game Over: Score 0, Best 5, Play again." />
+          <figcaption>Game Over · Best 5</figcaption>
+        </figure>
+      </div>
+    </SlideFrame>
+  );
+}
+
+export function TestsSlide() {
+  return (
+    <SlideFrame className="fc-tight">
+      <Eyebrow n="06">Las pruebas · 1:00</Eyebrow>
+      <h2 className="dv-heading">
+        6 passed · <Accent>0 failed.</Accent>
+      </h2>
+      <div className="fc-fill-shot dv-in-zoom" style={d(2)}>
+        <img
+          src={`${ASSETS}/frame-tests-passed.png`}
+          alt="Panel de Flappy Cat Gameplay Test: 6 passed, 0 failed, en iPhone Simulator."
+        />
       </div>
     </SlideFrame>
   );
@@ -106,10 +190,10 @@ export function TrabajandoSlide() {
 
 export function DemoVideoSlide() {
   return (
-    <SlideFrame>
-      <Eyebrow n="04">Demo · 2:30</Eyebrow>
+    <SlideFrame className="fc-tight">
+      <Eyebrow n="07">Demo · 1:45</Eyebrow>
       <h2 className="dv-heading">
-        Dos clips: el proceso y el <Accent>gameplay.</Accent>
+        Dos clips: proceso y <Accent>gameplay.</Accent>
       </h2>
       <div className="fc-demo">
         <figure className="dv-in-zoom" style={d(2)}>
@@ -118,7 +202,7 @@ export function DemoVideoSlide() {
         </figure>
         <figure className="dv-in-zoom" style={d(3)}>
           <video src={`${ASSETS}/06-gameplay.mp4`} muted loop autoPlay playsInline />
-          <figcaption className="fc-demo-caption">Gameplay en el Simulador · ~35 s</figcaption>
+          <figcaption className="fc-demo-caption">Gameplay + tests · ~35 s</figcaption>
         </figure>
       </div>
     </SlideFrame>
