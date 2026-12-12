@@ -1,0 +1,171 @@
+/* Charla «Flappy Cat nativo con Devin». Prefijo: fc- */
+
+.fc-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.6cqw;
+  border: 0.08cqw solid var(--slide-border);
+}
+
+.fc-shot-frame {
+  margin-top: 1.6cqw;
+  overflow: hidden;
+}
+
+.fc-shot-frame .fc-shot {
+  border: 0;
+  border-radius: 0;
+}
+
+.fc-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2cqw;
+  margin-top: 1.4cqw;
+  align-items: stretch;
+}
+
+.fc-grid-2 .dv-window {
+  min-height: 0;
+}
+
+.fc-prompt {
+  margin-top: 1.6cqw;
+  font-family: var(--slide-mono);
+  font-size: 1.15cqw;
+  line-height: 1.55;
+  color: var(--slide-soft-fg);
+  background: var(--slide-elevated);
+  border: 0.08cqw solid var(--slide-border);
+  border-radius: var(--dv-radius);
+  padding: 1.6cqw 1.8cqw;
+  white-space: pre-wrap;
+}
+
+.fc-prompt strong {
+  color: var(--slide-blue);
+  font-weight: 560;
+}
+
+.fc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7cqw;
+  margin-top: 1.6cqw;
+}
+
+.fc-demo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2cqw;
+  margin-top: 1.4cqw;
+}
+
+.fc-demo video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: #141414;
+  border-radius: 0.6cqw;
+}
+
+.fc-demo-caption {
+  margin-top: 0.7cqw;
+  color: var(--slide-muted);
+  font-family: var(--slide-mono);
+  font-size: 0.95cqw;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.fc-repo {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3cqw;
+  align-items: center;
+  margin-top: 1.2cqw;
+}
+
+.fc-repo-url {
+  margin-top: 1.4cqw;
+  font-family: var(--slide-mono);
+  font-size: 1.7cqw;
+  color: var(--slide-blue);
+  letter-spacing: -0.02em;
+}
+
+.fc-repo-list {
+  margin: 1.4cqw 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.9cqw;
+}
+
+.fc-repo-list li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1cqw;
+  align-items: baseline;
+  font-size: 1.35cqw;
+  color: var(--slide-soft-fg);
+}
+
+.fc-repo-list code {
+  font-family: var(--slide-mono);
+  font-size: 1cqw;
+  color: var(--slide-blue);
+}
+
+.slide-canvas.fc-split {
+  flex-direction: row;
+  align-items: center;
+  gap: 3.5cqw;
+}
+
+.fc-split-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.fc-split-media {
+  flex: none;
+  width: 46cqw;
+}
+
+.fc-split .dv-heading {
+  font-size: 3.6cqw;
+}
+
+.fc-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2cqw;
+  margin-top: 2cqw;
+}
+
+.fc-stat {
+  padding: 1.4cqw 1.5cqw;
+  border: 0.08cqw solid var(--slide-border);
+  border-radius: var(--dv-radius);
+  background: var(--slide-surface);
+}
+
+.fc-stat strong {
+  display: block;
+  font-size: 2.4cqw;
+  font-weight: 560;
+  letter-spacing: -0.04em;
+  color: var(--slide-fg);
+}
+
+.fc-stat span {
+  display: block;
+  margin-top: 0.4cqw;
+  color: var(--slide-muted);
+  font-size: 1.15cqw;
+}
