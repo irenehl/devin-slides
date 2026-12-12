@@ -20,7 +20,8 @@ export const speakers = {
   /** The organizing team: opening deck and the speaker guide. */
   organizacion: { id: "organizacion", name: "Equipo organizador", role: "Devin Community", bot: "octagon" },
   /* The five talks of the night. Placeholders: replace name, role and bot with each speaker's. */
-  speaker1: { id: "speaker-1", name: "Speaker Uno", role: "Rol por confirmar", bot: "mushroom" },
+  /** «Devin for Solo Founders» (devin.byjosue.dev). */
+  josue: { id: "josue-lopez", name: "Josué López", role: "Campus Leader · Ai Labs", bot: "mushroom" },
   speaker2: { id: "speaker-2", name: "Speaker Dos", role: "Rol por confirmar", bot: "dome" },
   speaker3: { id: "speaker-3", name: "Speaker Tres", role: "Rol por confirmar", bot: "squircle" },
   speaker4: { id: "speaker-4", name: "Speaker Cuatro", role: "Rol por confirmar", bot: "triangle" },

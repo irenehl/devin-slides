@@ -1,0 +1,30 @@
+/* Hosts the original 1920×1080 slide inside any 16:9 stage. */
+.jl {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0e0e0f;
+}
+.jl .jl-stage {
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+.jl .jl-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 6px;
+  background: var(--blue);
+  z-index: 10;
+}
+/* Thumbnails and previews: show every slide finished, without motion. */
+.jl-static *,
+.jl-static *::before,
+.jl-static *::after {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition: none !important;
+}
